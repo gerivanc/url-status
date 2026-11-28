@@ -796,6 +796,24 @@ footer .foot-main{align-items:center;padding-top:10px;padding-bottom:22px}
 .foot-meta .mts-stamp{margin:14px 14px 4px 0}
 @media (max-width:760px){.foot-meta .mts-stamp{transform:none;margin:16px 10px 4px}.mts-sub{max-width:none}}
 @media (max-width:420px){.mts-seal{width:72px;height:72px}.mts-name{font-size:17px}.mts-pm{right:-6px}}
+/* ---------- desktop · fluid layout (fills wide screens, no empty side bands) ---------- */
+@media (min-width:1101px){
+  /* the page now grows with the window; only ultra-wide monitors get a soft cap */
+  .container{max-width:2400px;padding-left:clamp(20px,2.2vw,48px);padding-right:clamp(20px,2.2vw,48px)}
+  /* results list scales with the screen instead of a fixed 606 px */
+  main .container{grid-template-columns:minmax(0,clamp(520px,31%,820px)) minmax(0,1fr);gap:clamp(18px,1.4vw,28px)}
+  /* the list follows the reader while the right column scrolls: no dead space under it */
+  .list{position:sticky;top:78px;max-height:calc(100vh - 94px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold-line) transparent}
+  .list::-webkit-scrollbar{width:6px}
+  .list::-webkit-scrollbar-thumb{background:var(--gold-line);border-radius:6px}
+  .list::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+  .list .group{position:sticky;top:0;z-index:2;background:var(--panel2);backdrop-filter:blur(10px)}
+  .side p.lead{max-width:none}
+}
+@media (min-width:1700px){
+  .ans{max-width:min(440px,100%)}
+  .xr-hero{max-width:1100px}
+}
 </style>
 </head>
 <body>
