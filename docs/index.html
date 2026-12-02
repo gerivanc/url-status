@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ja90moVDW2XJrhKTfitkCeO1AfxBow9BRblyl6vIoyo=' 'sha256-EIr/uIwCZATGyukaiAYZUxrtehNd8GmuDEszxG5WsEM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://url-status.gerivan.me; manifest-src 'self'; worker-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UR++gFmilObOtrgHGpUoHyzTgsaUksPCUJx+lkx3KhE=' 'sha256-EIr/uIwCZATGyukaiAYZUxrtehNd8GmuDEszxG5WsEM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://url-status.gerivan.me; manifest-src 'self'; worker-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- 24/7 monitor data published by the url-status repository (https://url-status.gerivan.me/) (GitHub Actions). Edit this URL if you rename the repo. -->
 <meta name="monitor-data" content="https://raw.githubusercontent.com/gerivanc/url-status/data/">
@@ -1015,7 +1015,7 @@ footer .foot-main{align-items:center;padding-top:10px;padding-bottom:22px}
         <div class="mapbox fleet-screen" id="fleetbox">
           <div class="fl-hud" aria-hidden="true">
             <span class="fl-live" id="flLive">FLEET RADAR</span>
-            <span class="fl-ch">CH 02 · <b>*.gerivan.me</b> · 5 sites × 26 vantage points</span>
+            <span class="fl-ch">CH 02 · <b>*.gerivan.me</b> · 6 sites × 26 vantage points</span>
             <span class="fl-ago" id="flAgo">warming up…</span>
           </div>
           <div class="fl-rings" aria-hidden="true"></div>
@@ -1212,6 +1212,7 @@ footer .foot-main{align-items:center;padding-top:10px;padding-bottom:22px}
     { id: 'entropy',      color: '#00ffd5' },
     { id: 'transformers', color: '#ff8a00' },
     { id: 'xphrase',      color: '#ff00aa' },
+    { id: 'salveai',      color: '#7cff4f' },
     { id: 'url-status',   color: '#ffcc00' },
   ].map(f => ({ ...f, host: `${f.id}.${FLEET_ZONE}` }));
   const STATE_COLOR = { ok: 'var(--ok)', drift: 'var(--warn)', bad: 'var(--bad)', none: 'var(--none)', down: 'var(--down)', pending: 'var(--pending)' };
@@ -2888,10 +2889,11 @@ footer .foot-main{align-items:center;padding-top:10px;padding-bottom:22px}
       return;
     }
     setSrc('ct', 'ok');
-    const subs = new Map(), issuers = new Map();
+    const subs = new Map(), issuers = new Map(), lastNa = new Map();
     for (const c of certs) {
       if (c.issuer) issuers.set(c.issuer, (issuers.get(c.issuer) || 0) + 1);
-      for (let n of c.names) { n = n.trim().toLowerCase().replace(/^\*\./, ''); if (n === R.reg || n.endsWith('.' + R.reg)) subs.set(n, (subs.get(n) || 0) + 1); }
+      const na = Date.parse(c.na) || 0;
+      for (let n of c.names) { n = n.trim().toLowerCase().replace(/^\*\./, ''); if (n === R.reg || n.endsWith('.' + R.reg)) { subs.set(n, (subs.get(n) || 0) + 1); if (na > (lastNa.get(n) || 0)) lastNa.set(n, na); } }
     }
     const now = Date.now(), valid = certs.filter(c => Date.parse(c.na) > now);
     const mine = valid.filter(c => c.names.some(n => n === R.domain || n === '*.' + R.domain.split('.').slice(1).join('.'))).sort((a, b) => Date.parse(b.na) - Date.parse(a.na))[0];
@@ -2899,8 +2901,17 @@ footer .foot-main{align-items:center;padding-top:10px;padding-bottom:22px}
     tlog(my, 'g', `CT: ${certs.length} certificate(s) · ${subs.size} unique hostname(s) exposed · issued by ${[...issuers.keys()].slice(0, 3).join(', ') || 'unknown'}`);
     const names = [...subs.keys()].filter(n => n !== R.domain).sort((a, b) => a.split('.').length - b.split('.').length || a.localeCompare(b)).slice(0, 36);
     if (names.length) tlog(my, '', `resolving ${names.length} discovered hostname(s), hunting for dangling CNAMEs (subdomain takeover)…`);
+    // Some DNS providers (e.g. Porkbun) answer NOERROR with no data even for names that do not exist,
+    // instead of NXDOMAIN. Probe a random label first: if it also comes back empty, an empty answer
+    // without CNAME means "gone from DNS", not "exists, no A record".
+    let blankZone = false;
+    if (names.length) {
+      const canary = await q(`xr-nx-${Math.random().toString(36).slice(2, 10)}.${R.reg}`, 'A');
+      blankZone = !!canary && canary.Status === 0 && !(canary.Answer || []).some(a => a.type === 1 || a.type === 5);
+      if (blankZone) tlog(my, '', `${R.reg} answers NOERROR/NODATA for non-existent names: empty answers are treated as "gone from DNS"`);
+    }
     const run6 = pool(6);
-    const res = await Promise.all(names.map(n => run6(() => subProbe(n))));
+    const res = await Promise.all(names.map(n => run6(() => subProbe(n, blankZone))));
     if (my !== X.run) return;
     R.subs = res;
     const dang = res.filter(r => r.state === 'dangling');
@@ -2920,13 +2931,15 @@ footer .foot-main{align-items:center;padding-top:10px;padding-bottom:22px}
     const bars = el('div', { class: 'bars' }), top = [...issuers.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6), max = top[0]?.[1] || 1;
     for (const [name, n] of top) bars.append(el('div', { class: 'b' }, [el('div', {}, [el('span', { text: name, title: name }), el('em', { style: { width: (n / max * 100).toFixed(1) + '%' } })]), el('b', { text: String(n) })]));
     left.append(bars);
-    const SCOL = { live: 'var(--ok)', dangling: 'var(--bad)', gone: 'var(--down)', nodata: 'var(--none)', unknown: 'var(--pending)' };
-    const right = el('div', {}, [el('div', { class: 'sub-h', text: `Exposed hostnames (${[...subs.keys()].filter(n => n !== R.domain).length}) · click to X-Ray` })]);
-    const grid = el('div', { class: 'sds' });
     const state = new Map(res.map(r => [r.name, r]));
-    for (const n of [...subs.keys()].filter(n => n !== R.domain).sort((a, b) => (state.has(b) - state.has(a)) || a.localeCompare(b)).slice(0, 160)) {
+    // retired = no longer in DNS and every certificate for it has expired (dangling CNAMEs are never hidden)
+    const retired = new Set([...subs.keys()].filter(n => state.get(n)?.state === 'gone' && (lastNa.get(n) || 0) <= now));
+    const SCOL = { live: 'var(--ok)', dangling: 'var(--bad)', gone: 'var(--down)', nodata: 'var(--none)', unknown: 'var(--pending)' };
+    const right = el('div', {}, [el('div', { class: 'sub-h', text: `Exposed hostnames (${[...subs.keys()].filter(n => n !== R.domain && !retired.has(n)).length}) · click to X-Ray`, title: retired.size ? `${retired.size} retired hostname(s) hidden (gone from DNS, every certificate expired): ${[...retired].join(', ')}` : '' })]);
+    const grid = el('div', { class: 'sds' });
+    for (const n of [...subs.keys()].filter(n => n !== R.domain && !retired.has(n)).sort((a, b) => (state.has(b) - state.has(a)) || a.localeCompare(b)).slice(0, 160)) {
       const r = state.get(n), st = r ? r.state : 'unknown';
-      const chip = el('button', { type: 'button', class: 'sd ' + st, title: r ? (st === 'dangling' ? `DANGLING: CNAME ${r.cname} does not resolve` : st === 'live' ? `resolves${r.cname ? ' via ' + r.cname : ''} → ${r.ips.join(', ')}${r.risky ? ' · points to a takeover-prone service: make sure the resource is still yours' : ''}` : st === 'gone' ? 'no longer in DNS' : 'exists, no A record') : 'not probed', onclick: () => startMonitor(n, S.type, true) }, [el('i'), n, r?.risky ? ' ⚠' : '']);
+      const chip = el('button', { type: 'button', class: 'sd ' + st, title: r ? (st === 'dangling' ? `DANGLING: CNAME ${r.cname} does not resolve` : st === 'live' ? `resolves${r.cname ? ' via ' + r.cname : ''} → ${r.ips.join(', ')}${r.risky ? ' · points to a takeover-prone service: make sure the resource is still yours' : ''}` : st === 'gone' ? `no longer in DNS · ${lastNa.get(n) > now ? `certificate valid until ${fmtDate(lastNa.get(n))}, then hidden automatically` : 'retired'}` : 'exists, no A record') : 'not probed', onclick: () => startMonitor(n, S.type, true) }, [el('i'), n, r?.risky ? ' ⚠' : '']);
       chip.style.setProperty('--sc', SCOL[st]);
       grid.append(chip);
     }
@@ -2936,13 +2949,14 @@ footer .foot-main{align-items:center;padding-top:10px;padding-bottom:22px}
     right.append(key);
     b.append(el('div', { class: 'ctg' }, [left, right]), srcNote(`public Certificate Transparency logs (RFC 9162) via ${src} · every hostname was then resolved live · `, extLink(link, 'open in crt.sh')));
   }
-  async function subProbe(name) {
+  async function subProbe(name, blankZone = false) {
     const j = await q(name, 'A');
     if (!j) return { name, state: 'unknown' };
     const cnames = (j.Answer || []).filter(a => a.type === 5).map(a => norm(5, a.data)), cname = cnames[cnames.length - 1];
     const ips = (j.Answer || []).filter(a => a.type === 1).map(a => a.data);
     if (j.Status === 3) return cname ? { name, state: 'dangling', cname } : { name, state: 'gone' };
     if (ips.length) return { name, state: 'live', cname, ips, risky: !!cname && TAKEOVER.some(t => cname === t || cname.endsWith('.' + t)) };
+    if (blankZone && !cname) return { name, state: 'gone' };
     return { name, state: 'nodata', cname };
   }
 
