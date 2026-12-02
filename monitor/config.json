@@ -1,6 +1,6 @@
 {
   "zone": "gerivan.me",
-  "subdomains": ["dnapass", "entropy", "transformers", "xphrase"],
+  "subdomains": ["dnapass", "entropy", "transformers", "xphrase", "salveai"],
   "expectCname": "gerivanc.github.io",
   "certWarnDays": 14,
   "historyDays": 7,
