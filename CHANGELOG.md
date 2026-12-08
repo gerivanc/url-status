@@ -1,0 +1,70 @@
+# Changelog
+
+[![Keep a Changelog](https://img.shields.io/badge/Keep%20a%20Changelog-1.0.0-orange)](https://keepachangelog.com/en/1.0.0/)
+[![Semantic Versioning](https://img.shields.io/badge/Semantic%20Versioning-2.0.0-blue)](https://semver.org/spec/v2.0.0.html)
+
+All notable changes to the 🛰️ **DOMAIN X-RAY - url-status** project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (MAJOR.MINOR.PATCH): major versions for breaking changes (for example to the `status.json` format or the `#TYPE/domain` links), minor versions for new features and patch versions for fixes and small improvements. The version is the one in the header of [`docs/sw.js`](docs/sw.js), which also names the PWA cache (`url-status-vX.Y.Z`).
+
+Entries for 1.0.0 to 1.0.5 were reconstructed from the commit history.
+
+---
+
+## [Unreleased]
+
+### Added
+- `txt-mag.gerivan.me` joins the monitored fleet (`monitor/config.json`, the README fleet table and the satellite's fleet radar).
+- `mta-sts.gerivan.me` joins the monitored fleet (`monitor/config.json`, the README fleet table and the fleet radar).
+- Repository community files: `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE.md`, `XRAYCALCULATION.md` and GitHub issue templates (`.github/ISSUE_TEMPLATE/`).
+
+### Changed
+- Content-Security-Policy script hashes and the fleet screen text updated for the larger fleet.
+
+---
+
+## [1.0.5] - 2026-12-01
+
+### Added
+- `salveai.gerivan.me` joins the monitored fleet (`monitor/config.json`, README and fleet radar).
+
+### Changed
+- Attack surface: hostnames that are gone from DNS **and** whose certificates have all expired are treated as *retired* and hidden from the exposed-hostnames list. Dangling CNAMEs are never hidden.
+
+### Fixed
+- Subdomain probe on DNS hosts that answer NOERROR/NODATA for names that do not exist (e.g. Porkbun): a random canary label is checked first, so empty answers are read as "gone from DNS" instead of "exists, no A record".
+
+## [1.0.4] - 2026-11-28
+
+### Changed
+- Improved desktop layout and custom scrollbar styles.
+
+## [1.0.3] - 2026-11-27
+
+### Added
+- MTA-STS "postage stamp" in the footer.
+
+## [1.0.2] - 2026-11-26
+
+### Added
+- **Fleet radar** with live monitoring of the `gerivan.me` fleet.
+- Progressive Web App: service worker (`docs/sw.js`), web app manifest and a full favicon / app icon set.
+
+### Changed
+- New header and footer layout; "CURRENT ZULU TIME" clock label.
+- Refined Content-Security-Policy and date display.
+
+## [1.0.0] - 2026-11-24
+
+### Added
+- **DOMAIN X-RAY**: the status page was renamed and expanded into an on-demand scanner for any domain: registration (RDAP), infrastructure (IP → ASN, geolocation), email security (SPF, DMARC, DKIM, MTA-STS, TLS-RPT, BIMI, Null MX), technology fingerprint, Certificate Transparency attack surface with subdomain-takeover detection, security grade, Domain DNA and global propagation from 26 vantage points.
+- **24/7 DNS monitor** (`.github/workflows/dns-monitor.yml`, `monitor/check.mjs`, `monitor/config.json`): DNS, HTTPS and TLS checks every 15 minutes, telemetry on the `data` branch, uptime history and incident issues as e-mail alerts, with push retries.
+- Custom domain `url-status.gerivan.me` served from `docs/` on GitHub Pages (`.nojekyll`).
+
+### Changed
+- Project moved from `gerivan-status` to `url-status`.
+
+### Removed
+- The unused Jekyll and npm-publish workflows.
+
+---
+
+#### Copyright © 2025-2026 Gerivan Costa dos Santos

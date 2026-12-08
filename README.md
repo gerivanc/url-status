@@ -20,6 +20,8 @@
 
 **[🛰️ Satellite](https://url-status.gerivan.me/)** · **[🌐 Mirror on gerivan.me](https://gerivan.me/status.html#NS/gerivan.me)** · **[⚙️ Workflow runs](https://github.com/gerivanc/url-status/actions)** · **[📄 Telemetry](https://raw.githubusercontent.com/gerivanc/url-status/data/status.json)** · **[🚨 Incidents](https://github.com/gerivanc/url-status/issues?q=is%3Aissue)**
 
+**[🧮 How it calculates](XRAYCALCULATION.md)** · **[📝 Changelog](CHANGELOG.md)** · **[🚀 Release notes](RELEASE.md)** · **[🤝 Contributing](CONTRIBUTING.md)** · **[🔒 Security](SECURITY.md)**
+
 </div>
 
 ---
@@ -215,11 +217,18 @@ main                                          data  (single commit, overwritten 
 │  ├─ index.html            the satellite     ├─ history.json  rolling 7 days
 │  ├─ CNAME                 url-status.gerivan.me   ├─ daily.json    90 daily buckets
 │  └─ .nojekyll                               ├─ state.json    incident tracking
-├─ .github/workflows/                         └─ README.md
-│  └─ dns-monitor.yml       ◀ 24/7 monitor ("DNS monitor")
+├─ .github/                                   └─ README.md
+│  ├─ workflows/
+│  │  └─ dns-monitor.yml    ◀ 24/7 monitor ("DNS monitor")
+│  └─ ISSUE_TEMPLATE/       bug report, general issue, contact links
 ├─ monitor/
 │  ├─ check.mjs             zero-dependency checker (Node 20)
 │  └─ config.json
+├─ CHANGELOG.md             version history (Keep a Changelog)
+├─ CONTRIBUTING.md          how to contribute
+├─ RELEASE.md               current release notes
+├─ SECURITY.md              vulnerability reporting and hardening
+├─ XRAYCALCULATION.md       grade, DNA, propagation and uptime formulas
 ├─ LICENSE
 └─ README.md
 ```
