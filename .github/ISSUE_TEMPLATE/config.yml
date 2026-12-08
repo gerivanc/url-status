@@ -1,0 +1,17 @@
+# Configuration for the issue template chooser in DOMAIN X-RAY (url-status).
+# Disables blank issues so reporters pick a template.
+# Issue templates (bug_report.md, issue_template.md) are discovered automatically
+# from their YAML front matter; this file only adds contact links.
+# Incident issues opened by the 24/7 monitor use the API and are not affected.
+
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (private report)
+    url: https://github.com/gerivanc/url-status/blob/main/SECURITY.md
+    about: Do not open a public issue for security problems. Follow the security policy to report them privately.
+  - name: Live status of the gerivan.me fleet
+    url: https://url-status.gerivan.me/#NS/gerivan.me
+    about: Check the satellite first. Outages are tracked automatically by the 24/7 monitor.
+  - name: General Questions or Support
+    url: mailto:ask@gerivan.me
+    about: Contact the maintainer for questions or support.
