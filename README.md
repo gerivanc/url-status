@@ -135,7 +135,10 @@ While the X-Ray answers on demand, a GitHub Actions workflow keeps the `gerivan.
 | `transformers.gerivan.me` | **CNAME** | `gerivanc.github.io` | [🧠 Transformers](https://transformers.gerivan.me) |
 | `xphrase.gerivan.me` | **CNAME** | `gerivanc.github.io` | [🚀 XPhrase](https://xphrase.gerivan.me) |
 | `salveai.gerivan.me` | **CNAME** | `gerivanc.github.io` | [📅salveai](https://salveai.gerivan.me) |
+| `txt-mag.gerivan.me` | **CNAME** | `gerivanc.github.io` | [👁️ TXT.MAG](https://txt-mag.gerivan.me) ¹ |
 | `mta-sts.gerivan.me` | **CNAME** | `gerivanc.github.io` | [📮 MTA-STS](https://mta-sts.gerivan.me) |
+
+<sub>¹ `txt-mag.gerivan.me` ([gerivanc/TXT.MAG](https://github.com/gerivanc/TXT.MAG)) is already watched by the live fleet panel on the page; it joins the 24/7 workflow (`monitor/config.json`) as soon as its CNAME is published, so the monitor does not raise false alerts.</sub>
 
 ```mermaid
 flowchart LR
