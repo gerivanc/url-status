@@ -12,12 +12,13 @@ Entries for 1.0.0 to 1.0.5 were reconstructed from the commit history.
 ## [Unreleased]
 
 ### Added
+- `zap.gerivan.me` ([ZapDirect](https://github.com/gerivanc/ZapDirect)) joins the monitored fleet (`monitor/config.json`, the README fleet table and the fleet radar), straight into the 24/7 workflow because its CNAME to `gerivanc.github.io` is already published.
 - `txt-mag.gerivan.me` joins the monitored fleet (`monitor/config.json`, the README fleet table and the satellite's fleet radar).
 - `mta-sts.gerivan.me` joins the monitored fleet (`monitor/config.json`, the README fleet table and the fleet radar).
 - Repository community files: `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE.md`, `XRAYCALCULATION.md` and GitHub issue templates (`.github/ISSUE_TEMPLATE/`).
 
 ### Changed
-- Content-Security-Policy script hashes and the fleet screen text updated for the larger fleet.
+- Content-Security-Policy script hashes and the fleet screen text updated for the larger fleet; the radar header now reads **9 sites** (it still said 7 after the last additions).
 
 ---
 

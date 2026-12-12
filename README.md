@@ -138,6 +138,7 @@ While the X-Ray answers on demand, a GitHub Actions workflow keeps the `gerivan.
 | `xphrase.gerivan.me` | **CNAME** | `gerivanc.github.io` | [🚀 XPhrase](https://xphrase.gerivan.me) |
 | `salveai.gerivan.me` | **CNAME** | `gerivanc.github.io` | [📅salveai](https://salveai.gerivan.me) |
 | `txt-mag.gerivan.me` | **CNAME** | `gerivanc.github.io` | [👁️ TXT.MAG](https://txt-mag.gerivan.me) |
+| `zap.gerivan.me` | **CNAME** | `gerivanc.github.io` | [💬 ZapDirect](https://zap.gerivan.me) |
 | `mta-sts.gerivan.me` | **CNAME** | `gerivanc.github.io` | [📮 MTA-STS](https://mta-sts.gerivan.me) |
 
 ```mermaid
@@ -170,7 +171,7 @@ Edit [`monitor/config.json`](monitor/config.json) straight in the browser (✏�
 | Key | Default | Meaning |
 |---|---|---|
 | `zone` | `gerivan.me` | Apex domain (NS + A + HTTPS) |
-| `subdomains` | `dnapass`, `entropy`, `transformers`, `xphrase`, `salveai`, `txt-mag`, `mta-sts` | Hosts checked as CNAME + HTTPS |
+| `subdomains` | `dnapass`, `entropy`, `transformers`, `xphrase`, `salveai`, `txt-mag`, `zap`, `mta-sts` | Hosts checked as CNAME + HTTPS |
 | `expectCname` | `gerivanc.github.io` | Expected CNAME target |
 | `certWarnDays` | `14` | Days before expiry that count as degraded |
 | `historyDays` · `dailyDays` | `7` · `90` | Data retention |

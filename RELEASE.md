@@ -36,7 +36,7 @@ No backend, no API keys, no cookies and no analytics.
 - **`salveai.gerivan.me`** joins the monitored fleet.
 - **Retired hostnames**: names that are gone from DNS and whose certificates have all expired no longer clutter the attack surface list. Dangling CNAMEs are always shown.
 - **Fix for "blank zone" DNS hosts**: providers that answer NOERROR/NODATA for names that do not exist (e.g. Porkbun) no longer make deleted subdomains look alive; a random canary label is probed first.
-- Since 1.0.5, `txt-mag.gerivan.me` and `mta-sts.gerivan.me` have also joined the fleet (see `[Unreleased]` in the changelog).
+- Since 1.0.5, `txt-mag.gerivan.me`, `zap.gerivan.me` and `mta-sts.gerivan.me` have also joined the fleet (see `[Unreleased]` in the changelog).
 
 ### 🔁 Unchanged
 - The security grade formula and weights ([XRAYCALCULATION.md](XRAYCALCULATION.md)).
