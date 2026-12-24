@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zwsuYGT0uKFo2YCoBzvbXEEpWwXule8Es8SQGhdIcb8=' 'sha256-EIr/uIwCZATGyukaiAYZUxrtehNd8GmuDEszxG5WsEM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://url-status.gerivan.me; manifest-src 'self'; worker-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OFbJR+kbDOrbK//jlfeXqVOnvuLHGd7StUu4qXRjX+U=' 'sha256-EIr/uIwCZATGyukaiAYZUxrtehNd8GmuDEszxG5WsEM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://url-status.gerivan.me; manifest-src 'self'; worker-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- 24/7 monitor data published by the url-status repository (https://url-status.gerivan.me/) (GitHub Actions). Edit this URL if you rename the repo. -->
 <meta name="monitor-data" content="https://raw.githubusercontent.com/gerivanc/url-status/data/">
@@ -440,6 +440,18 @@ dl.kv dd{margin:0;word-break:break-word;color:var(--text)}
 .svc:hover{border-color:var(--primary);box-shadow:0 0 10px var(--pending)}
 .svc small{font-family:var(--mono);font-size:10px;color:var(--secondary)}
 .evi{margin-top:12px;font-size:12px;color:var(--mute);min-height:34px;border-top:1px dashed var(--line);padding-top:8px}
+.mxr{margin-top:12px;border-top:1px dashed var(--line)}
+.mxh{padding:9px 0;border-bottom:1px dashed var(--line)}
+.mxh .mxt{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px}
+.mxh .mxt b{font-size:14px;color:var(--text)}
+.mxh .pr{font-family:var(--mono);font-size:11.5px;color:var(--secondary);border:1px solid var(--line);border-radius:7px;padding:1px 7px;background:var(--soft)}
+.mxh code{font-family:var(--mono);font-size:12.5px;color:var(--link);overflow-wrap:anywhere}
+.mxh .nw{margin-top:5px;font-size:13px;color:var(--text)}
+.mxh .nw a{font-weight:600}
+.mxh .mt{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.mxh summary{cursor:pointer;margin-top:6px;font-size:12.5px;color:var(--label)}
+.mxh ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:7px 12px}
+.mxr .srcn{border-top:0;margin-top:0}
 .evi code{display:block;font-family:var(--mono);font-size:11.5px;color:var(--link);word-break:break-all}
 
 /* findings */
@@ -2298,13 +2310,19 @@ footer .foot-info{display:block;padding-top:0;padding-bottom:26px;font-size:15px
   const ASN_NAME = new Map();
   async function asnOf(ip) {
     const v6 = ip.includes(':');
-    const t = txts(await q(`${revName(ip)}.${v6 ? 'origin6' : 'origin'}.asn.cymru.com`, 'TXT'))[0];
+    // an address can be covered by several announcements: the most specific prefix is the one routers follow
+    const bits = (r) => +(r.split('|')[1] || '').split('/')[1] || 0;
+    const t = txts(await q(`${revName(ip)}.${v6 ? 'origin6' : 'origin'}.asn.cymru.com`, 'TXT')).sort((a, b) => bits(b) - bits(a))[0];
     if (!t) return null;
     const [asnF = '', prefix = '', cc = '', rir = '', alloc = ''] = t.split('|').map(s => s.trim());
     const asn = asnF.split(/\s+/)[0];
     if (!asn) return null;
-    if (!ASN_NAME.has(asn)) ASN_NAME.set(asn, (txts(await q(`AS${asn}.asn.cymru.com`, 'TXT'))[0] || '').split('|').pop().trim());
-    return { asn, prefix, cc: cc.toLowerCase(), rir, alloc, name: ASN_NAME.get(asn) };
+    if (!ASN_NAME.has(asn)) ASN_NAME.set(asn, q(`AS${asn}.asn.cymru.com`, 'TXT').then(j => {
+      const name = (txts(j)[0] || '').split('|').pop().trim();
+      if (!name) ASN_NAME.delete(asn);   // no answer: let the next lookup try again
+      return name;
+    }));
+    return { asn, prefix, cc: cc.toLowerCase(), rir, alloc, name: await ASN_NAME.get(asn) };
   }
   async function ptrOf(ip) { return rrs(await q(revName(ip) + (ip.includes(':') ? '.ip6.arpa' : '.in-addr.arpa'), 12), 12)[0] || null; }
   async function geoOf(ip) {
@@ -2348,7 +2366,7 @@ footer .foot-info{display:block;padding-top:0;padding-bottom:26px;font-size:15px
     ['mx', /(google\.com|googlemail\.com)$/i, 'Google Workspace', 'Inbound mail'], ['mx', /(outlook\.com|protection\.outlook)/i, 'Microsoft 365', 'Inbound mail'],
     ['mx', /protonmail\.ch$/i, 'Proton Mail', 'Inbound mail'], ['mx', /zoho\./i, 'Zoho Mail', 'Inbound mail'], ['mx', /mimecast/i, 'Mimecast', 'Inbound mail'],
     ['mx', /pphosted\.com$/i, 'Proofpoint', 'Inbound mail'], ['mx', /messagelabs/i, 'Broadcom Email Security', 'Inbound mail'], ['mx', /barracudanetworks/i, 'Barracuda', 'Inbound mail'],
-    ['mx', /icloud\.com$/i, 'iCloud Mail', 'Inbound mail'], ['mx', /yahoodns\.net$/i, 'Yahoo Mail', 'Inbound mail'], ['mx', /mailgun\.org$/i, 'Mailgun', 'Inbound mail'],
+    ['mx', /icloud\.com$/i, 'iCloud Mail', 'Inbound mail'], ['mx', /yahoodns\.net$/i, 'Yahoo Mail', 'Inbound mail'], ['mx', /mailgun\.org$/i, 'Mailgun', 'Inbound mail'], ['mx', /sendgrid\.net$/i, 'SendGrid', 'Inbound mail'],
     ['mx', /amazonaws\.com$/i, 'Amazon SES / WorkMail', 'Inbound mail'], ['mx', /messagingengine\.com$/i, 'Fastmail', 'Inbound mail'], ['mx', /titan\.email$/i, 'Titan Mail', 'Inbound mail'],
     ['mx', /hostinger/i, 'Hostinger Mail', 'Inbound mail'], ['mx', /locaweb/i, 'Locaweb Mail', 'Inbound mail'], ['mx', /secureserver\.net$/i, 'GoDaddy Mail', 'Inbound mail'],
     ['mx', /mx\.cloudflare\.net$/i, 'Cloudflare Email Routing', 'Inbound mail'], ['mx', /improvmx/i, 'ImprovMX', 'Inbound mail'], ['mx', /forwardemail\.net$/i, 'Forward Email', 'Inbound mail'],
@@ -2450,7 +2468,7 @@ footer .foot-info{display:block;padding-top:0;padding-bottom:26px;font-size:15px
     if (inv.CNAME.rr.length) tlog(my, '', `${domain} is an alias → ${inv.CNAME.rr[0]}`);
 
     await Promise.all([rdapTask(my, R), hostTask(my, R), ctTask(my, R),
-      ...(R.nx ? [] : [mailTask(my, R), webTask(my, R), nsTask(my, R)])].map(p => p.catch(e => { console.warn(e); tlog(my, 'w', 'a module failed: ' + (e.message || e)); })));
+      ...(R.nx ? [] : [mailTask(my, R), mxTask(my, R), webTask(my, R), nsTask(my, R)])].map(p => p.catch(e => { console.warn(e); tlog(my, 'w', 'a module failed: ' + (e.message || e)); })));
     if (my !== X.run) return;
     renderStack(R);
     scoreDomain(R);
@@ -2891,6 +2909,60 @@ footer .foot-info{display:block;padding-top:0;padding-bottom:26px;font-size:15px
     b.append(srcNote(`live DNS TXT lookups at ${d}, _dmarc, _mta-sts, _smtp._tls, default._bimi and ${DKIM_SEL.length} DKIM selectors · SPF includes followed recursively`));
   }
 
+  /* ---------- mail routing: MX host → provider → network ---------- */
+  const MX_HOSTS = 8, MX_IPS = 8;   // per host and address family: keeps large mail farms to a sane number of lookups
+  const asnOrg = (n) => asnLabel(n).replace(/^\S+ - /, '');
+  async function mxTask(my, R) {
+    const all = R.inv.MX.rr.map(r => { const [p, h = ''] = r.split(' '); return { prio: +p, host: h }; })
+      .filter(m => m.host && m.host !== '.').sort((a, b) => a.prio - b.prio || a.host.localeCompare(b.host));
+    R.mxNet = { hosts: [], more: Math.max(0, all.length - MX_HOSTS) };
+    if (!all.length) return;
+    const run6 = pool(6);
+    const hosts = await Promise.all(all.slice(0, MX_HOSTS).map(async m => {
+      const [a, aaaa] = await Promise.all([run6(() => q(m.host, 'A')), run6(() => q(m.host, 'AAAA'))]);
+      const v4 = rrs(a, 1), v6 = rrs(aaaa, 28);
+      const ips = await Promise.all([...v4.slice(0, MX_IPS), ...v6.slice(0, MX_IPS)].map(ip => run6(async () => ({ ip, asn: await asnOf(ip).catch(() => null) }))));
+      const known = STACK.find(([s, re]) => s === 'mx' && re.test(m.host));
+      return { ...m, provider: known ? known[2] : null, ips, total: v4.length + v6.length, answered: !!(a || aaaa) };
+    }));
+    if (my !== X.run) return;
+    R.mxNet.hosts = hosts;
+    for (const h of hosts) {
+      const nets = [...new Set(h.ips.filter(i => i.asn).map(i => `AS${i.asn.asn} ${asnOrg(i.asn.name)}`))];
+      tlog(my, nets.length ? 'g' : 'w', `MX ${h.prio} ${h.host}${h.provider ? ' (' + h.provider + ')' : ''} → ${nets.join(', ') || (h.total ? 'network unknown' : 'no address found')}`);
+    }
+  }
+  function renderMx(R) {
+    const { hosts, more } = R.mxNet || { hosts: [], more: 0 };
+    if (!hosts.length) return null;
+    const box = el('div', { class: 'mxr' }, el('div', { class: 'sub-h', text: '📬 Mail servers · MX → provider → network' }));
+    const first = hosts[0].prio, tied = hosts.filter(h => h.prio === first).length > 1;
+    for (const h of hosts) {
+      const nets = new Map();
+      for (const i of h.ips) if (i.asn) { const n = nets.get(i.asn.asn) || { asn: i.asn, ips: 0, prefixes: new Set() }; n.ips++; n.prefixes.add(i.asn.prefix); nets.set(i.asn.asn, n); }
+      const role = h.prio > first ? 'fallback' : tied ? 'shared first choice' : 'first choice';
+      const own = h.host === R.reg || h.host.endsWith('.' + R.reg);
+      const card = el('div', { class: 'mxh' }, [
+        el('div', { class: 'mxt' }, [el('b', { text: h.provider || (own ? 'Host under this domain' : regDomain(h.host)) }),
+          el('span', { class: 'pr', title: 'MX preference: senders try the lowest number first (RFC 5321)', text: `priority ${h.prio} · ${role}` })]),
+        el('code', { text: h.host }),
+      ]);
+      for (const n of nets.values()) card.append(el('div', { class: 'nw' }, [
+        `${flagEmoji(n.asn.cc)} `, extLink(`https://bgp.tools/as/${n.asn.asn}`, 'AS' + n.asn.asn), ` ${asnOrg(n.asn.name)}`,
+        el('div', { class: 'mt', text: `${n.ips} address${n.ips > 1 ? 'es' : ''} · prefix ${[...n.prefixes].join(', ')}` }),
+      ]));
+      if (!nets.size) card.append(el('div', { class: 'mt', text: h.total ? 'The network of these addresses could not be identified.' : h.answered ? 'This host has no A or AAAA record, so it cannot receive mail.' : 'The addresses of this host could not be looked up.' }));
+      if (h.ips.length) card.append(el('details', {}, [
+        el('summary', { text: h.total > h.ips.length ? `IP list (${h.ips.length} of ${h.total})` : `IP list (${h.total})` }),
+        el('ul', {}, h.ips.map(i => el('li', {}, [el('code', { text: i.ip }), el('div', { class: 'mt', text: i.asn ? `prefix ${i.asn.prefix} · AS${i.asn.asn}` : 'ASN unknown' })]))),
+      ]));
+      box.append(card);
+    }
+    if (more) box.append(el('p', { class: 'mon-off', text: `+ ${more} more MX host(s), listed in the zone snapshot.` }));
+    box.append(srcNote('live MX, A and AAAA lookups · network owner from Team Cymru IP→ASN over DNS'));
+    return box;
+  }
+
   /* ---------- certificate transparency & attack surface ---------- */
   async function ctTask(my, R) {
     setSrc('ct', 'busy');
@@ -3004,7 +3076,7 @@ footer .foot-info{display:block;padding-top:0;padding-bottom:26px;font-size:15px
     }
     R.stack = [...hits.values()];
     const b = xbody('xrStack'); b.textContent = '';
-    if (!R.stack.length) { b.append(el('p', { class: 'mon-off', text: R.nx ? 'Nothing to fingerprint.' : 'No known services matched the public records.' })); return; }
+    if (!R.stack.length) { b.append(el('p', { class: 'mon-off', text: R.nx ? 'Nothing to fingerprint.' : 'No known services matched the public records.' })); const mxOnly = renderMx(R); if (mxOnly) b.append(mxOnly); return; }
     const evi = el('div', { class: 'evi', text: 'Hover or focus a service to see the record that gave it away.' });
     const wrap = el('div', { class: 'stk' });
     for (const cat of Object.keys(STACK_ICON)) {
@@ -3018,6 +3090,7 @@ footer .foot-info{display:block;padding-top:0;padding-bottom:26px;font-size:15px
       wrap.append(el('div', {}, [el('div', { class: 'cat', text: `${STACK_ICON[cat]} ${cat}` }), row]));
     }
     b.append(wrap, evi);
+    const mxBox = renderMx(R); if (mxBox) b.append(mxBox);
     const uniq = [...new Set(R.stack.map(h => h.name))];
     tlog(X.run, 'g', `fingerprint: ${uniq.length} service(s) identified from public records: ${uniq.slice(0, 6).join(', ')}${uniq.length > 6 ? '…' : ''}`);
   }
@@ -3218,6 +3291,7 @@ footer .foot-info{display:block;padding-top:0;padding-bottom:26px;font-size:15px
       checks: R.checks, registration: R.rdap, hosting: (R.host || []).map(({ ip, asn, ptr, geo }) => ({ ip, asn, ptr, geo })),
       nameservers: R.nsNet && R.nsNet.info.map(i => ({ host: i.h, ip: i.ip, asn: i.asn && i.asn.asn, network: i.asn && i.asn.name })),
       email: R.mail && { mx: R.mail.mx, spf: R.mail.spf, dmarc: R.mail.dmarc, dkimSelectors: R.mail.dkim.map(k => k.s), mtaSts: R.mail.sts, tlsRpt: R.mail.tls, bimi: R.mail.bimi },
+      mailServers: R.mxNet && R.mxNet.hosts.map(h => ({ host: h.host, priority: h.prio, provider: h.provider, addresses: h.ips.map(i => ({ ip: i.ip, prefix: i.asn && i.asn.prefix, asn: i.asn && i.asn.asn, network: i.asn && i.asn.name })) })),
       stack: R.stack, certificates: R.ct && { source: R.ct.src, total: R.ct.n, valid: R.ct.valid, hostnames: [...R.ct.subs.keys()] }, subdomains: R.subs, dna: R.dna,
       records: Object.fromEntries(Object.entries(R.inv).map(([t, x]) => [t, x.rr])),
     };

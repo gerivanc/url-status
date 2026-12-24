@@ -12,6 +12,8 @@ Entries for 1.0.0 to 1.0.5 were reconstructed from the commit history.
 ## [Unreleased]
 
 ### Added
+- **Mail servers** in the Technology fingerprint card: each MX host with its priority (first choice or fallback), provider, IPv4/IPv6 addresses, prefix and autonomous system. The JSON report gains the matching `mailServers` field. The grade does not change.
+- SendGrid is now recognised as an inbound mail provider.
 - `calc.gerivan.me` ([CalcDirect](https://github.com/gerivanc/CalcDirect)) joins the monitored fleet (`monitor/config.json`, the README fleet table and the fleet radar, in pink `#ff5c8a`), straight into the 24/7 workflow because its CNAME to `gerivanc.github.io` is already published.
 - `zap.gerivan.me` ([ZapDirect](https://github.com/gerivanc/ZapDirect)) joins the monitored fleet (`monitor/config.json`, the README fleet table and the fleet radar), straight into the 24/7 workflow because its CNAME to `gerivanc.github.io` is already published.
 - `txt-mag.gerivan.me` joins the monitored fleet (`monitor/config.json`, the README fleet table and the satellite's fleet radar).
@@ -19,6 +21,7 @@ Entries for 1.0.0 to 1.0.5 were reconstructed from the commit history.
 - Repository community files: `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE.md`, `XRAYCALCULATION.md` and GitHub issue templates (`.github/ISSUE_TEMPLATE/`).
 
 ### Changed
+- IP → AS lookups now show the most specific announced prefix when an address is covered by more than one.
 - Content-Security-Policy script hashes and the fleet screen text updated for the larger fleet; the radar header now reads **10 sites** (it still said 7 after the last additions).
 
 ---
