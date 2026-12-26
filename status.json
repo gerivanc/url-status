@@ -1,0 +1,1328 @@
+{
+  "version": 1,
+  "generator": "url-status-monitor",
+  "generatedAt": "2026-12-26T19:45:19.967Z",
+  "durationMs": 1804,
+  "intervalMinutes": 15,
+  "zone": "gerivan.me",
+  "overall": "operational",
+  "reasons": [],
+  "points": [
+    {
+      "id": "mtv",
+      "city": "Mountain View CA, United States",
+      "cc": "us",
+      "ecs": "128.12.0.0/24"
+    },
+    {
+      "id": "dal",
+      "city": "Dallas TX, United States",
+      "cc": "us",
+      "ecs": "129.110.0.0/24"
+    },
+    {
+      "id": "nyc",
+      "city": "New York NY, United States",
+      "cc": "us",
+      "ecs": "128.122.0.0/24"
+    },
+    {
+      "id": "tor",
+      "city": "Toronto, Canada",
+      "cc": "ca",
+      "ecs": "128.100.0.0/24"
+    },
+    {
+      "id": "mex",
+      "city": "Mexico City, Mexico",
+      "cc": "mx",
+      "ecs": "132.248.0.0/24"
+    },
+    {
+      "id": "bsb",
+      "city": "Brasília, Brazil",
+      "cc": "br",
+      "ecs": "164.41.0.0/24"
+    },
+    {
+      "id": "sao",
+      "city": "São Paulo, Brazil",
+      "cc": "br",
+      "ecs": "143.107.0.0/24"
+    },
+    {
+      "id": "rio",
+      "city": "Rio de Janeiro, Brazil",
+      "cc": "br",
+      "ecs": "146.164.0.0/24"
+    },
+    {
+      "id": "scs",
+      "city": "Santa Cruz do Sul, Brazil",
+      "cc": "br",
+      "ecs": "45.171.83.0/24"
+    },
+    {
+      "id": "bue",
+      "city": "Buenos Aires, Argentina",
+      "cc": "ar",
+      "ecs": "157.92.0.0/24"
+    },
+    {
+      "id": "lon",
+      "city": "London, United Kingdom",
+      "cc": "gb",
+      "ecs": "128.40.0.0/24"
+    },
+    {
+      "id": "mad",
+      "city": "Madrid, Spain",
+      "cc": "es",
+      "ecs": "138.4.0.0/24"
+    },
+    {
+      "id": "par",
+      "city": "Paris, France",
+      "cc": "fr",
+      "ecs": "134.157.0.0/24"
+    },
+    {
+      "id": "ams",
+      "city": "Amsterdam, Netherlands",
+      "cc": "nl",
+      "ecs": "145.18.0.0/24"
+    },
+    {
+      "id": "ber",
+      "city": "Berlin, Germany",
+      "cc": "de",
+      "ecs": "141.20.0.0/24"
+    },
+    {
+      "id": "jnb",
+      "city": "Johannesburg, South Africa",
+      "cc": "za",
+      "ecs": "146.141.0.0/24"
+    },
+    {
+      "id": "del",
+      "city": "New Delhi, India",
+      "cc": "in",
+      "ecs": "14.139.0.0/24"
+    },
+    {
+      "id": "sin",
+      "city": "Singapore",
+      "cc": "sg",
+      "ecs": "137.132.0.0/24"
+    },
+    {
+      "id": "sel",
+      "city": "Seoul, South Korea",
+      "cc": "kr",
+      "ecs": "147.46.0.0/24"
+    },
+    {
+      "id": "tyo",
+      "city": "Tokyo, Japan",
+      "cc": "jp",
+      "ecs": "133.11.0.0/24"
+    },
+    {
+      "id": "syd",
+      "city": "Sydney, Australia",
+      "cc": "au",
+      "ecs": "129.78.0.0/24"
+    },
+    {
+      "id": "cf",
+      "city": "Cloudflare 1.1.1.1",
+      "cc": "globe",
+      "ecs": null
+    },
+    {
+      "id": "gg",
+      "city": "Google 8.8.8.8",
+      "cc": "globe",
+      "ecs": null
+    },
+    {
+      "id": "q9",
+      "city": "Quad9 9.9.9.9",
+      "cc": "globe",
+      "ecs": null
+    },
+    {
+      "id": "ag",
+      "city": "AdGuard DNS",
+      "cc": "globe",
+      "ecs": null
+    },
+    {
+      "id": "ali",
+      "city": "AliDNS 223.5.5.5",
+      "cc": "globe",
+      "ecs": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "apex-ns",
+      "host": "gerivan.me",
+      "type": "NS",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "curitiba.ns.porkbun.com",
+        "fortaleza.ns.porkbun.com",
+        "maceio.ns.porkbun.com",
+        "salvador.ns.porkbun.com"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 86400,
+      "medianMs": 203,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "apex-a",
+      "host": "gerivan.me",
+      "type": "A",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "185.199.108.153",
+        "185.199.109.153",
+        "185.199.110.153",
+        "185.199.111.153"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 275,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "cname-dnapass",
+      "host": "dnapass.gerivan.me",
+      "type": "CNAME",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "gerivanc.github.io"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 493,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "cname-entropy",
+      "host": "entropy.gerivan.me",
+      "type": "CNAME",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "gerivanc.github.io"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 526,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "cname-transformers",
+      "host": "transformers.gerivan.me",
+      "type": "CNAME",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "gerivanc.github.io"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 522,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "cname-xphrase",
+      "host": "xphrase.gerivan.me",
+      "type": "CNAME",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "gerivanc.github.io"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 607,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "cname-salveai",
+      "host": "salveai.gerivan.me",
+      "type": "CNAME",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "gerivanc.github.io"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 526,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "cname-txt-mag",
+      "host": "txt-mag.gerivan.me",
+      "type": "CNAME",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "gerivanc.github.io"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 521,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "cname-zap",
+      "host": "zap.gerivan.me",
+      "type": "CNAME",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "gerivanc.github.io"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 623,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "cname-calc",
+      "host": "calc.gerivan.me",
+      "type": "CNAME",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "gerivanc.github.io"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 624,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    },
+    {
+      "id": "cname-mta-sts",
+      "host": "mta-sts.gerivan.me",
+      "type": "CNAME",
+      "status": "operational",
+      "reasons": [],
+      "majority": [
+        "gerivanc.github.io"
+      ],
+      "agree": 25,
+      "reach": 25,
+      "total": 26,
+      "ttl": 600,
+      "medianMs": 610,
+      "divergent": [],
+      "unreachable": [
+        "q9"
+      ],
+      "points": {
+        "mtv": "ok",
+        "dal": "ok",
+        "nyc": "ok",
+        "tor": "ok",
+        "mex": "ok",
+        "bsb": "ok",
+        "sao": "ok",
+        "rio": "ok",
+        "scs": "ok",
+        "bue": "ok",
+        "lon": "ok",
+        "mad": "ok",
+        "par": "ok",
+        "ams": "ok",
+        "ber": "ok",
+        "jnb": "ok",
+        "del": "ok",
+        "sin": "ok",
+        "sel": "ok",
+        "tyo": "ok",
+        "syd": "ok",
+        "cf": "ok",
+        "gg": "ok",
+        "q9": "down",
+        "ag": "ok",
+        "ali": "ok"
+      }
+    }
+  ],
+  "https": [
+    {
+      "host": "gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 154,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-03-05T23:55:15.000Z",
+        "daysLeft": 69
+      }
+    },
+    {
+      "host": "dnapass.gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 269,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-03-16T19:44:17.000Z",
+        "daysLeft": 79
+      }
+    },
+    {
+      "host": "entropy.gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 227,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-03-15T21:31:49.000Z",
+        "daysLeft": 79
+      }
+    },
+    {
+      "host": "transformers.gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 241,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-03-17T21:05:18.000Z",
+        "daysLeft": 81
+      }
+    },
+    {
+      "host": "xphrase.gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 316,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-02-03T10:56:17.000Z",
+        "daysLeft": 38
+      }
+    },
+    {
+      "host": "salveai.gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 375,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-03-01T15:41:50.000Z",
+        "daysLeft": 64
+      }
+    },
+    {
+      "host": "txt-mag.gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 480,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-03-07T23:27:27.000Z",
+        "daysLeft": 71
+      }
+    },
+    {
+      "host": "zap.gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 387,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-03-11T22:07:04.000Z",
+        "daysLeft": 75
+      }
+    },
+    {
+      "host": "calc.gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 475,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-03-13T00:12:58.000Z",
+        "daysLeft": 76
+      }
+    },
+    {
+      "host": "mta-sts.gerivan.me",
+      "status": "operational",
+      "reasons": [],
+      "code": 200,
+      "location": null,
+      "ms": 546,
+      "error": null,
+      "cert": {
+        "authorized": true,
+        "error": null,
+        "issuer": "Let's Encrypt",
+        "validTo": "2027-02-25T11:19:14.000Z",
+        "daysLeft": 60
+      }
+    }
+  ],
+  "security": {
+    "dnssec": "validated",
+    "caa": [
+      "0 issue letsencrypt.org",
+      "0 iodef mailto:security@gerivan.me"
+    ],
+    "spf": "v=spf1 include:_spf.protonmail.ch -all",
+    "dmarc": "v=DMARC1; p=reject; rua=mailto:25f8c5e6@mxtoolbox.dmarc-report.com; ruf=mailto:25f8c5e6@forensics.dmarc-report.com; fo=1"
+  },
+  "uptime": {
+    "h24": 100,
+    "d7": 100,
+    "d30": 100,
+    "d90": 100
+  },
+  "daily": [
+    {
+      "d": "2026-12-18",
+      "n": 17,
+      "op": 16,
+      "deg": 1,
+      "out": 0
+    },
+    {
+      "d": "2026-12-19",
+      "n": 101,
+      "op": 98,
+      "deg": 3,
+      "out": 0
+    },
+    {
+      "d": "2026-12-20",
+      "n": 102,
+      "op": 102,
+      "deg": 0,
+      "out": 0
+    },
+    {
+      "d": "2026-12-21",
+      "n": 99,
+      "op": 95,
+      "deg": 4,
+      "out": 0
+    },
+    {
+      "d": "2026-12-22",
+      "n": 100,
+      "op": 97,
+      "deg": 3,
+      "out": 0
+    },
+    {
+      "d": "2026-12-23",
+      "n": 100,
+      "op": 99,
+      "deg": 1,
+      "out": 0
+    },
+    {
+      "d": "2026-12-24",
+      "n": 100,
+      "op": 98,
+      "deg": 2,
+      "out": 0
+    },
+    {
+      "d": "2026-12-25",
+      "n": 100,
+      "op": 98,
+      "deg": 2,
+      "out": 0
+    },
+    {
+      "d": "2026-12-26",
+      "n": 84,
+      "op": 83,
+      "deg": 1,
+      "out": 0
+    }
+  ],
+  "recent": [
+    {
+      "t": 1798233323,
+      "s": "o"
+    },
+    {
+      "t": 1798234226,
+      "s": "o"
+    },
+    {
+      "t": 1798234467,
+      "s": "o"
+    },
+    {
+      "t": 1798235132,
+      "s": "o"
+    },
+    {
+      "t": 1798236027,
+      "s": "o"
+    },
+    {
+      "t": 1798236925,
+      "s": "o"
+    },
+    {
+      "t": 1798237828,
+      "s": "o"
+    },
+    {
+      "t": 1798238723,
+      "s": "o"
+    },
+    {
+      "t": 1798239630,
+      "s": "o"
+    },
+    {
+      "t": 1798240521,
+      "s": "o"
+    },
+    {
+      "t": 1798241442,
+      "s": "o"
+    },
+    {
+      "t": 1798242331,
+      "s": "o"
+    },
+    {
+      "t": 1798243233,
+      "s": "o"
+    },
+    {
+      "t": 1798244120,
+      "s": "o"
+    },
+    {
+      "t": 1798245024,
+      "s": "o"
+    },
+    {
+      "t": 1798245922,
+      "s": "o"
+    },
+    {
+      "t": 1798246830,
+      "s": "o"
+    },
+    {
+      "t": 1798247726,
+      "s": "o"
+    },
+    {
+      "t": 1798248625,
+      "s": "o"
+    },
+    {
+      "t": 1798249535,
+      "s": "o"
+    },
+    {
+      "t": 1798249557,
+      "s": "o"
+    },
+    {
+      "t": 1798250428,
+      "s": "o"
+    },
+    {
+      "t": 1798251322,
+      "s": "o"
+    },
+    {
+      "t": 1798252224,
+      "s": "o"
+    },
+    {
+      "t": 1798253121,
+      "s": "o"
+    },
+    {
+      "t": 1798254035,
+      "s": "o"
+    },
+    {
+      "t": 1798254920,
+      "s": "o"
+    },
+    {
+      "t": 1798255838,
+      "s": "o"
+    },
+    {
+      "t": 1798256722,
+      "s": "o"
+    },
+    {
+      "t": 1798257628,
+      "s": "o"
+    },
+    {
+      "t": 1798258522,
+      "s": "o"
+    },
+    {
+      "t": 1798259423,
+      "s": "o"
+    },
+    {
+      "t": 1798260321,
+      "s": "o"
+    },
+    {
+      "t": 1798261229,
+      "s": "o"
+    },
+    {
+      "t": 1798262123,
+      "s": "o"
+    },
+    {
+      "t": 1798263024,
+      "s": "o"
+    },
+    {
+      "t": 1798263922,
+      "s": "o"
+    },
+    {
+      "t": 1798264842,
+      "s": "o"
+    },
+    {
+      "t": 1798265737,
+      "s": "o"
+    },
+    {
+      "t": 1798266624,
+      "s": "o"
+    },
+    {
+      "t": 1798267522,
+      "s": "o"
+    },
+    {
+      "t": 1798268435,
+      "s": "o"
+    },
+    {
+      "t": 1798269320,
+      "s": "o"
+    },
+    {
+      "t": 1798270227,
+      "s": "o"
+    },
+    {
+      "t": 1798271123,
+      "s": "o"
+    },
+    {
+      "t": 1798271518,
+      "s": "o"
+    },
+    {
+      "t": 1798272029,
+      "s": "o"
+    },
+    {
+      "t": 1798272925,
+      "s": "o"
+    },
+    {
+      "t": 1798273824,
+      "s": "o"
+    },
+    {
+      "t": 1798274722,
+      "s": "o"
+    },
+    {
+      "t": 1798275631,
+      "s": "o"
+    },
+    {
+      "t": 1798276520,
+      "s": "o"
+    },
+    {
+      "t": 1798277427,
+      "s": "o"
+    },
+    {
+      "t": 1798278321,
+      "s": "o"
+    },
+    {
+      "t": 1798279228,
+      "s": "o"
+    },
+    {
+      "t": 1798280123,
+      "s": "o"
+    },
+    {
+      "t": 1798281024,
+      "s": "o"
+    },
+    {
+      "t": 1798281934,
+      "s": "o"
+    },
+    {
+      "t": 1798282840,
+      "s": "o"
+    },
+    {
+      "t": 1798283723,
+      "s": "o"
+    },
+    {
+      "t": 1798284625,
+      "s": "o"
+    },
+    {
+      "t": 1798285525,
+      "s": "o"
+    },
+    {
+      "t": 1798286431,
+      "s": "d",
+      "f": [
+        "cname-dnapass",
+        "cname-xphrase",
+        "cname-txt-mag"
+      ]
+    },
+    {
+      "t": 1798287335,
+      "s": "o"
+    },
+    {
+      "t": 1798288228,
+      "s": "o"
+    },
+    {
+      "t": 1798289123,
+      "s": "o"
+    },
+    {
+      "t": 1798290025,
+      "s": "o"
+    },
+    {
+      "t": 1798290923,
+      "s": "o"
+    },
+    {
+      "t": 1798291827,
+      "s": "o"
+    },
+    {
+      "t": 1798292723,
+      "s": "o"
+    },
+    {
+      "t": 1798293641,
+      "s": "o"
+    },
+    {
+      "t": 1798294528,
+      "s": "o"
+    },
+    {
+      "t": 1798295427,
+      "s": "o"
+    },
+    {
+      "t": 1798296002,
+      "s": "o"
+    },
+    {
+      "t": 1798296324,
+      "s": "o"
+    },
+    {
+      "t": 1798297230,
+      "s": "o"
+    },
+    {
+      "t": 1798298132,
+      "s": "o"
+    },
+    {
+      "t": 1798299025,
+      "s": "o"
+    },
+    {
+      "t": 1798299923,
+      "s": "o"
+    },
+    {
+      "t": 1798300828,
+      "s": "o"
+    },
+    {
+      "t": 1798301724,
+      "s": "o"
+    },
+    {
+      "t": 1798302623,
+      "s": "o"
+    },
+    {
+      "t": 1798303536,
+      "s": "o"
+    },
+    {
+      "t": 1798304429,
+      "s": "o"
+    },
+    {
+      "t": 1798305323,
+      "s": "o"
+    },
+    {
+      "t": 1798306240,
+      "s": "o"
+    },
+    {
+      "t": 1798307123,
+      "s": "o"
+    },
+    {
+      "t": 1798308030,
+      "s": "o"
+    },
+    {
+      "t": 1798308920,
+      "s": "o"
+    },
+    {
+      "t": 1798309828,
+      "s": "o"
+    },
+    {
+      "t": 1798310723,
+      "s": "o"
+    },
+    {
+      "t": 1798311631,
+      "s": "o"
+    },
+    {
+      "t": 1798312127,
+      "s": "o"
+    },
+    {
+      "t": 1798312531,
+      "s": "o"
+    },
+    {
+      "t": 1798313428,
+      "s": "o"
+    },
+    {
+      "t": 1798314319,
+      "s": "o"
+    }
+  ],
+  "incident": null,
+  "incidents": []
+}
