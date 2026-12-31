@@ -51,37 +51,12 @@ Press <kbd>/</kbd> anywhere to jump to the search box, <kbd>R</kbd> to re-check,
 
 ## 🛰️ Mission profile
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant U as 👤 You
-    participant S as 🛰️ Satellite (your browser)
-    participant D as 🌐 DNS-over-HTTPS
-    participant R as 🏛️ RDAP registries
-    participant B as 🗺️ Team Cymru (BGP)
-    participant G as 📍 IP geolocation
-    participant C as 🔏 CT logs
-    Note over S: STANDBY: page loaded, nothing running
-    U->>S: UPLINK: "example.com"
-    par ACQUISITION: every station in parallel
-        S->>D: 11 record types + 26 checkpoints
-    and
-        S->>R: who owns the name?
-    and
-        S->>B: which network hosts each IP?
-    and
-        S->>G: where are the servers?
-    and
-        S->>C: which certificates were ever issued?
-    end
-    D-->>S: records, DNSSEC, SPF/DMARC/DKIM…
-    R-->>S: registrar, age, expiry, locks
-    B-->>S: AS number, prefix, owner
-    G-->>S: city and coordinates
-    C-->>S: exposed hostnames
-    Note over S: PROCESSING: fingerprint, takeover hunt, grade, DNA (SHA-256)
-    S-->>U: DOWNLINK: report, map, fixes ready to copy
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/mission-profile-dark.svg">
+  <img alt="Sequence diagram of an X-Ray: you uplink a domain, the satellite (your browser) queries DNS-over-HTTPS, RDAP registries, Team Cymru, IP geolocation and CT logs in parallel, processes the answers and downlinks the report, map and fixes" src=".github/assets/mission-profile-light.svg">
+</picture>
+
+<sub>Diagram source: <a href=".github/assets/mission-profile.mmd"><code>mission-profile.mmd</code></a> (Mermaid)</sub>
 
 | Phase | What happens |
 |---|---|

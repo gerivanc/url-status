@@ -1,0 +1,30 @@
+%%{init: {'fontFamily': 'Arial, Helvetica, sans-serif', 'sequence': {'wrap': true, 'width': 150, 'actorMargin': 45, 'mirrorActors': false, 'diagramMarginX': 10}}}%%
+sequenceDiagram
+    autonumber
+    participant U as 👤 You
+    participant S as 🛰️ Satellite (your browser)
+    participant D as 🌐 DNS-over-HTTPS
+    participant R as 🏛️ RDAP registries
+    participant B as 🗺️ Team Cymru (BGP)
+    participant G as 📍 IP geolocation
+    participant C as 🔏 CT logs
+    Note over S: STANDBY: page loaded, nothing running
+    U->>S: UPLINK: "example.com"
+    par ACQUISITION: every station in parallel
+        S->>D: 11 record types + 26 checkpoints
+    and
+        S->>R: who owns the name?
+    and
+        S->>B: which network hosts each IP?
+    and
+        S->>G: where are the servers?
+    and
+        S->>C: which certificates were ever issued?
+    end
+    D-->>S: records, DNSSEC, SPF/DMARC/DKIM…
+    R-->>S: registrar, age, expiry, locks
+    B-->>S: AS number, prefix, owner
+    G-->>S: city and coordinates
+    C-->>S: exposed hostnames
+    Note over S: PROCESSING: fingerprint, takeover hunt, grade, DNA (SHA-256)
+    S-->>U: DOWNLINK: report, map, fixes ready to copy
