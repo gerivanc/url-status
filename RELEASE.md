@@ -1,10 +1,10 @@
-# 🛰️ DOMAIN X-RAY - url-status v1.0.5
+# 🛰️ DOMAIN X-RAY - url-status v1.1.0
 
-**Release Date:** December 1st, 2026
+**Release Date:** December 31st, 2026
 
 Released on 	2026/11/24
 
-Last updated 	2026/12/08
+Last updated 	2026/12/31
 
 Satellite 	[url-status.gerivan.me](https://url-status.gerivan.me/) · 🌐 [Mirror on gerivan.me](https://gerivan.me/status.html#NS/gerivan.me)
 
@@ -32,11 +32,15 @@ No backend, no API keys, no cookies and no analytics.
 
 ---
 
-## ✨ What's New in 1.0.5
-- **`salveai.gerivan.me`** joins the monitored fleet.
-- **Retired hostnames**: names that are gone from DNS and whose certificates have all expired no longer clutter the attack surface list. Dangling CNAMEs are always shown.
-- **Fix for "blank zone" DNS hosts**: providers that answer NOERROR/NODATA for names that do not exist (e.g. Porkbun) no longer make deleted subdomains look alive; a random canary label is probed first.
-- Since 1.0.5, `txt-mag.gerivan.me`, `zap.gerivan.me`, `calc.gerivan.me` and `mta-sts.gerivan.me` have also joined the fleet (see `[Unreleased]` in the changelog).
+## ✨ What's New in 1.1.0
+- **🚀 [Mission profile](https://url-status.gerivan.me/mission-profile.html)**: a new interactive page that shows how an X-Ray works. Launch a domain, follow it through the five phases, or select any station or message to see its question, a sample answer and what leaves your browser. It is a simulation: its script cannot connect to any server.
+- **Header tabs**: switch between **X-Ray** and **Mission profile** from the top of the site.
+- **📬 Mail servers**: the Technology fingerprint card lists every MX host with its priority, provider, IPv4/IPv6 addresses, prefix and autonomous system. The JSON report gains the matching `mailServers` field.
+- **Fleet**: `txt-mag.gerivan.me`, `zap.gerivan.me`, `calc.gerivan.me` and `mta-sts.gerivan.me` join the 24/7 monitor.
+- **SendGrid** is recognised as an inbound mail provider.
+- **More precise networks**: IP → AS lookups show the most specific prefix announced for an address.
+- **Offline fix**: the installed app keeps a separate copy of each page, so opening one page no longer replaces the offline X-Ray.
+- **README diagram fix**: the Mission profile diagram displays again on GitHub.
 
 ### 🔁 Unchanged
 - The security grade formula and weights ([XRAYCALCULATION.md](XRAYCALCULATION.md)).

@@ -41,7 +41,7 @@ Thank you for your interest in contributing to **DOMAIN X-RAY**! This guide outl
    - `docs/index.html` runs under a **hash-locked Content-Security-Policy**. Any change to an inline `<script>` requires recomputing its SHA-256 and updating `script-src` in the CSP `<meta>` tag, or the browser will refuse to run it. Use the snippet in the README section *Editing the satellite*. The hash covers the exact bytes, so keep LF line endings.
    - Edits to HTML or CSS alone do not change the hash.
    - `docs/mission-profile.html` mirrors `.github/assets/mission-profile.mmd`. Change both together. It has its own CSP hash.
-   - When you change a file cached by the PWA, bump the `Version:` header and `CACHE_VERSION` (e.g. `url-status-v1.0.5`) in `docs/sw.js` so installed apps pick up the new version.
+   - When you change a file cached by the PWA, bump the `Version:` header and `CACHE_VERSION` (e.g. `url-status-v1.1.0`) in `docs/sw.js` so installed apps pick up the new version.
 
 5. **Monitor Guidelines** (`monitor/`, `.github/workflows/`):
    - Hosts and thresholds live in [`monitor/config.json`](monitor/config.json). To add a subdomain to the fleet, add it there **and** to the fleet table in the README and the fleet list in `docs/index.html`.
