@@ -12,6 +12,7 @@ Entries for 1.0.0 to 1.0.5 were reconstructed from the commit history.
 ## [Unreleased]
 
 ### Added
+- **Mission profile page** ([`docs/mission-profile.html`](docs/mission-profile.html)): the README diagram as an interactive simulation, with a tab in the site header. Launch a domain, step through the five phases, or select any station or message to see its question, a sample answer and what leaves the browser. It sends nothing (`connect-src 'none'`).
 - **Mail servers** in the Technology fingerprint card: each MX host with its priority (first choice or fallback), provider, IPv4/IPv6 addresses, prefix and autonomous system. The JSON report gains the matching `mailServers` field. The grade does not change.
 - SendGrid is now recognised as an inbound mail provider.
 - `calc.gerivan.me` ([CalcDirect](https://github.com/gerivanc/CalcDirect)) joins the monitored fleet (`monitor/config.json`, the README fleet table and the fleet radar, in pink `#ff5c8a`), straight into the 24/7 workflow because its CNAME to `gerivanc.github.io` is already published.
@@ -25,6 +26,7 @@ Entries for 1.0.0 to 1.0.5 were reconstructed from the commit history.
 - Content-Security-Policy script hashes and the fleet screen text updated for the larger fleet; the radar header now reads **10 sites** (it still said 7 after the last additions).
 
 ### Fixed
+- The service worker now caches each page under its own address. It used to store any page opened as the offline X-Ray, which a second page would have overwritten.
 - The **Mission profile** diagram in the README is now a pre-rendered SVG (dark and light), so it no longer fails with GitHub's "svg element not in render tree" error. Its Mermaid source is in `.github/assets/mission-profile.mmd`.
 
 ---

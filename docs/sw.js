@@ -36,6 +36,7 @@ const REQUIRED_ASSETS = [
 // Nice-to-have assets. A missing file here must NOT break installation,
 // so each one is cached individually and failures are ignored.
 const OPTIONAL_ASSETS = [
+    './mission-profile.html',
     './favicon.svg',
     './favicon.ico',
     './favicon-16x16.png',
@@ -77,7 +78,8 @@ self.addEventListener('activate', (event) => {
 
 // Fetch strategy:
 //   - Page navigations: network first (always the latest release when
-//     online), falling back to the cached shell when offline.
+//     online), falling back offline to the cached copy of that page, then
+//     to the X-Ray.
 //   - Other same-origin assets (icons, manifest): stale-while-revalidate.
 self.addEventListener('fetch', (event) => {
     const request = event.request;
@@ -96,16 +98,18 @@ self.addEventListener('fetch', (event) => {
 });
 
 async function networkFirst(request) {
+    // Each page is stored once, under its clean URL (no query string).
+    const url = new URL(request.url);
+    const page = /\/(index\.html)?$/.test(url.pathname) ? './' : url.origin + url.pathname;
     const cache = await caches.open(CACHE_VERSION);
     try {
         const response = await fetch(request);
         if (response && response.ok) {
-            // Store the page once, under its clean URL (no query string).
-            cache.put('./', response.clone());
+            cache.put(page, response.clone());
         }
         return response;
     } catch (error) {
-        const cached = (await cache.match('./')) || (await cache.match('./index.html'));
+        const cached = (await cache.match(page)) || (await cache.match('./')) || (await cache.match('./index.html'));
         if (cached) return cached;
         throw error;
     }
