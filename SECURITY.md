@@ -20,7 +20,7 @@ If you discover a security vulnerability in **DOMAIN X-RAY**, please report it p
   - We will credit you (if desired) in the changelog, unless you prefer to remain anonymous.
 
 ### In scope
-- `docs/index.html` (the satellite at [url-status.gerivan.me](https://url-status.gerivan.me/)), its Content-Security-Policy, the service worker (`docs/sw.js`) and the web app manifest.
+- `docs/index.html` (the satellite at [url-status.gerivan.me](https://url-status.gerivan.me/)) and `docs/mission-profile.html`, their Content-Security-Policy, the service worker (`docs/sw.js`) and the web app manifest.
 - Cross-site scripting or HTML injection through a scanned domain, a DNS/RDAP/CT answer or the `#TYPE/domain` link.
 - The 24/7 monitor: `.github/workflows/dns-monitor.yml`, `monitor/check.mjs`, `monitor/config.json` and the telemetry published to the `data` branch.
 
@@ -37,8 +37,8 @@ The satellite is a single static page; the live site always serves the latest ve
 
 | Version | Supported          | Notes                                         |
 |---------|--------------------|-----------------------------------------------|
-| 1.0.x (latest, `main`) | :white_check_mark: | Live at [url-status.gerivan.me](https://url-status.gerivan.me/) |
-| Older 1.0.x builds     | :x:                | Reload the page or reopen the PWA online to update |
+| 1.1.x (latest, `main`) | :white_check_mark: | Live at [url-status.gerivan.me](https://url-status.gerivan.me/) |
+| 1.0.x and older        | :x:                | Reload the page or reopen the PWA online to update |
 
 The version is shown in the header of [`docs/sw.js`](docs/sw.js) and recorded in the [CHANGELOG](CHANGELOG.md).
 

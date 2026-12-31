@@ -11,6 +11,8 @@ Entries for 1.0.0 to 1.0.5 were reconstructed from the commit history.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-31
+
 ### Added
 - **Mission profile page** ([`docs/mission-profile.html`](docs/mission-profile.html)): the README diagram as an interactive simulation, with a tab in the site header. Launch a domain, step through the five phases, or select any station or message to see its question, a sample answer and what leaves the browser. It sends nothing (`connect-src 'none'`).
 - **Mail servers** in the Technology fingerprint card: each MX host with its priority (first choice or fallback), provider, IPv4/IPv6 addresses, prefix and autonomous system. The JSON report gains the matching `mailServers` field. The grade does not change.

@@ -49,7 +49,7 @@ Describe what should happen, and how you checked it (e.g. `dig TXT _dmarc.exampl
 - **Browser**: [e.g., Chrome 131, Firefox 133, Safari 18]
 - **Operating System**: [e.g., Windows 11, Android 15, macOS Sequoia]
 - **Opened as**: [browser tab / installed app (PWA)]
-- **Satellite version**: [e.g., 1.0.5 — see the header of docs/sw.js]
+- **Satellite version**: [e.g., 1.1.0 — see the header of docs/sw.js]
 - **Network filters**: [e.g., NextDNS, AdGuard, Pi-hole, corporate firewall, none]
 - **Monitor run** (for monitor bugs): [link to the Actions run]
 
