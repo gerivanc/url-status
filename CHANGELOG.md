@@ -24,6 +24,9 @@ Entries for 1.0.0 to 1.0.5 were reconstructed from the commit history.
 - IP → AS lookups now show the most specific announced prefix when an address is covered by more than one.
 - Content-Security-Policy script hashes and the fleet screen text updated for the larger fleet; the radar header now reads **10 sites** (it still said 7 after the last additions).
 
+### Fixed
+- The **Mission profile** diagram in the README is now a pre-rendered SVG (dark and light), so it no longer fails with GitHub's "svg element not in render tree" error. Its Mermaid source is in `.github/assets/mission-profile.mmd`.
+
 ---
 
 ## [1.0.5] - 2026-12-01
