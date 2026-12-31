@@ -56,6 +56,8 @@ Press <kbd>/</kbd> anywhere to jump to the search box, <kbd>R</kbd> to re-check,
   <img alt="Sequence diagram of an X-Ray: you uplink a domain, the satellite (your browser) queries DNS-over-HTTPS, RDAP registries, Team Cymru, IP geolocation and CT logs in parallel, processes the answers and downlinks the report, map and fixes" src=".github/assets/mission-profile-light.svg">
 </picture>
 
+**▶ [Fly the interactive mission profile](https://url-status.gerivan.me/mission-profile.html)**: step through it and select any station to see what it is asked.
+
 <sub>Diagram source: <a href=".github/assets/mission-profile.mmd"><code>mission-profile.mmd</code></a> (Mermaid)</sub>
 
 | Phase | What happens |
@@ -193,6 +195,7 @@ Edit [`monitor/config.json`](monitor/config.json) straight in the browser (✏�
 main                                          data  (single commit, overwritten every run)
 ├─ docs/                    ◀ GitHub Pages    ├─ status.json   ◀ read by the satellite
 │  ├─ index.html            the satellite     ├─ history.json  rolling 7 days
+│  ├─ mission-profile.html  interactive tour
 │  ├─ CNAME                 url-status.gerivan.me   ├─ daily.json    90 daily buckets
 │  └─ .nojekyll                               ├─ state.json    incident tracking
 ├─ .github/                                   └─ README.md
@@ -226,7 +229,7 @@ print("script-src sha256-" + h)
 PY
 ```
 
-Edits to HTML or CSS alone don't affect the hash.
+Edits to HTML or CSS alone don't affect the hash. `docs/mission-profile.html` is locked the same way: change the path in the snippet to update it.
 
 ## ▶️ Operations
 
