@@ -11,6 +11,12 @@ Entries for 1.0.0 to 1.0.5 were reconstructed from the commit history.
 
 ## [Unreleased]
 
+### Added
+- **Country of origin** in the Security grade card, under the domain name: flag, country and where it comes from. The registrant country (RDAP) comes first, then the country of a national domain ending such as `.br`, then the country of the server. The JSON report gains the matching `countryOfOrigin` field. The grade does not change.
+
+### Changed
+- When the registry discloses no registrant country and the domain ending is not a national one (for example `.com`), the scan also asks the registrar's RDAP server, which is linked from the registry's answer.
+
 ## [1.1.0] - 2026-12-31
 
 ### Added

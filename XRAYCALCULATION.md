@@ -23,6 +23,8 @@ Only checks that apply to the domain are counted: a domain without mail is not p
 | ≥ 50 | **D** | Weak: attackers will notice |
 | < 50 | **F** | Critical issues: act now |
 
+The country of origin shown in the same card is information only and does not affect the score.
+
 A name that does not resolve (NXDOMAIN) gets no grade. When the network blocks DNS-over-HTTPS the grade shows ⛔ instead of a misleading score.
 
 ### Checks and weights
