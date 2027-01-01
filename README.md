@@ -73,6 +73,7 @@ Press <kbd>/</kbd> anywhere to jump to the search box, <kbd>R</kbd> to re-check,
 | Module | What you get | Source and standard |
 |---|---|---|
 | 🏛️ **Registration** | Registrar, creation date and age, days until expiry, EPP locks, abuse contact, lifetime bar | RDAP, [RFC 9083](https://www.rfc-editor.org/rfc/rfc9083) |
+| 🌍 **Country of origin** | Country shown in the Security grade card, labelled with its source: the registrant, else a national domain ending (`.br`), else the location of the server | RDAP · ccTLD · ipwho.is |
 | 🗺️ **Infrastructure** | Every IP → AS number, owner and prefix, reverse DNS, geolocation, anycast detection, HTTPS/`www`/HTTP-3 reachability, nameserver network diversity | Team Cymru IP→ASN over DNS · ipwho.is |
 | ✉️ **Email security** | SPF with recursive lookup count (limit 10), DMARC with inherited policy, DKIM across 38 common selectors with key-size estimate, MTA-STS, TLS-RPT, BIMI, Null MX | [RFC 7208](https://www.rfc-editor.org/rfc/rfc7208) · [7489](https://www.rfc-editor.org/rfc/rfc7489) · [6376](https://www.rfc-editor.org/rfc/rfc6376) · [8461](https://www.rfc-editor.org/rfc/rfc8461) · [8460](https://www.rfc-editor.org/rfc/rfc8460) · [7505](https://www.rfc-editor.org/rfc/rfc7505) |
 | 🧩 **Technology fingerprint** | DNS host, CDN, mail provider, outbound senders, CAs and verified SaaS. Hover any service to see **the exact record that gave it away** | Public DNS records |
@@ -89,6 +90,7 @@ Press <kbd>/</kbd> anywhere to jump to the search box, <kbd>R</kbd> to re-check,
 |---|---|---|
 | Google Public DNS · Cloudflare · Quad9 (DoH) | All DNS lookups, with hedged requests: Google first, the others join after 900 ms | The domain being scanned |
 | [rdap.org](https://about.rdap.org/) → the TLD registry | Registration data | The registrable domain |
+| The registrar's RDAP server, linked from the registry's answer | Registrant country, only when the registry does not give it and the domain ending is not a national one | The registrable domain |
 | Team Cymru (`origin.asn.cymru.com`, over DNS) | IP → autonomous system | Server IPs, as DNS names |
 | ipwho.is (fallback ipapi.co) | Server geolocation | **Server** IPs only, never yours |
 | Cert Spotter (fallback crt.sh) | Certificate Transparency | The registrable domain |
